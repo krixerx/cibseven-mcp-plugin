@@ -1,7 +1,7 @@
 package org.cibseven.mcp.autoconfigure.prompts;
 
-import org.springframework.ai.tool.annotation.Tool;
-import org.springframework.ai.tool.annotation.ToolParam;
+import org.springaicommunity.mcp.annotation.McpTool;
+import org.springaicommunity.mcp.annotation.McpToolParam;
 import org.springframework.stereotype.Component;
 
 /**
@@ -10,10 +10,10 @@ import org.springframework.stereotype.Component;
 @Component
 public class DiagnosticPrompts {
 
-    @Tool(name = "diagnose_stuck_process",
+    @McpTool(name = "diagnose_stuck_process",
             description = "Step-by-step diagnostic for a process instance that appears stuck or stalled")
     public String diagnoseStuckProcess(
-            @ToolParam(description = "The process instance ID to diagnose") String processInstanceId) {
+            @McpToolParam(description = "The process instance ID to diagnose") String processInstanceId) {
         return """
                 Diagnose the stuck/stalled process instance: %s
 
@@ -58,7 +58,7 @@ public class DiagnosticPrompts {
                 processInstanceId, processInstanceId, processInstanceId);
     }
 
-    @Tool(name = "incident_report",
+    @McpTool(name = "incident_report",
             description = "Generate a summary report of all open incidents with affected processes and recommended actions")
     public String incidentReport() {
         return """

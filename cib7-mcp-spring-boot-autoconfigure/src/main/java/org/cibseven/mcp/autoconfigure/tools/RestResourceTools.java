@@ -3,8 +3,8 @@ package org.cibseven.mcp.autoconfigure.tools;
 import org.cibseven.mcp.autoconfigure.Cib7McpProperties;
 import org.cibseven.mcp.core.model.RestResourceConfig;
 import org.cibseven.mcp.core.security.VariableRedactionService;
-import org.springframework.ai.tool.annotation.Tool;
-import org.springframework.ai.tool.annotation.ToolParam;
+import org.springaicommunity.mcp.annotation.McpTool;
+import org.springaicommunity.mcp.annotation.McpToolParam;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
@@ -41,13 +41,13 @@ public class RestResourceTools {
         this.redactionService = redactionService;
     }
 
-    @Tool(name = "query_rest_resource",
+    @McpTool(name = "query_rest_resource",
             description = "Queries a configured REST resource. Only endpoints declared in the application " +
                     "configuration are reachable. For GET: params are forwarded as query parameters. " +
                     "For POST: params are sent as JSON body.")
     public String queryRestResource(
-            @ToolParam(description = "Name of the configured REST resource") String resourceName,
-            @ToolParam(description = "Key-value parameters (query params for GET, JSON body for POST)", required = false) Map<String, String> params) {
+            @McpToolParam(description = "Name of the configured REST resource") String resourceName,
+            @McpToolParam(description = "Key-value parameters (query params for GET, JSON body for POST)", required = false) Map<String, String> params) {
         try {
             RestResourceConfig config = findResource(resourceName);
             if (config == null) {

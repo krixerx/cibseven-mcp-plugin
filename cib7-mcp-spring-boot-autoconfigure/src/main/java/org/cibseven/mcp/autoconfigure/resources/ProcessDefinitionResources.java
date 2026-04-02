@@ -5,8 +5,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import org.cibseven.bpm.engine.RepositoryService;
 import org.cibseven.bpm.engine.repository.ProcessDefinition;
-import org.springframework.ai.tool.annotation.Tool;
-import org.springframework.ai.tool.annotation.ToolParam;
+import org.springaicommunity.mcp.annotation.McpTool;
+import org.springaicommunity.mcp.annotation.McpToolParam;
 import org.springframework.stereotype.Component;
 
 import java.io.BufferedReader;
@@ -34,7 +34,7 @@ public class ProcessDefinitionResources {
                 .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
     }
 
-    @Tool(name = "process_definitions",
+    @McpTool(name = "process_definitions",
             description = "List of all deployed BPMN process definitions with key, version, and deployment info")
     public String listProcessDefinitions() {
         try {
@@ -55,10 +55,10 @@ public class ProcessDefinitionResources {
         }
     }
 
-    @Tool(name = "bpmn_xml",
+    @McpTool(name = "bpmn_xml",
             description = "BPMN XML for a process definition with diagram layout elements stripped for readability")
     public String getBpmnXml(
-            @ToolParam(description = "The process definition ID") String definitionId) {
+            @McpToolParam(description = "The process definition ID") String definitionId) {
         try {
             InputStream xmlStream = repositoryService.getProcessModel(definitionId);
             if (xmlStream == null) {

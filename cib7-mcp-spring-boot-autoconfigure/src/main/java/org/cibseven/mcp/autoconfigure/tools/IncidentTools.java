@@ -6,8 +6,8 @@ import com.fasterxml.jackson.databind.SerializationFeature;
 import org.cibseven.mcp.autoconfigure.Cib7McpProperties;
 import org.cibseven.mcp.core.model.IncidentInfo;
 import org.cibseven.mcp.core.tools.IncidentService;
-import org.springframework.ai.tool.annotation.Tool;
-import org.springframework.ai.tool.annotation.ToolParam;
+import org.springaicommunity.mcp.annotation.McpTool;
+import org.springaicommunity.mcp.annotation.McpToolParam;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -31,14 +31,14 @@ public class IncidentTools {
                 .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
     }
 
-    @Tool(name = "list_incidents",
+    @McpTool(name = "list_incidents",
             description = "Lists open engine incidents including failed jobs and failed external tasks. " +
                     "Filter by process definition, instance ID, or incident type " +
                     "(failedJob, failedExternalTask).")
     public String listIncidents(
-            @ToolParam(description = "Process definition key to filter by", required = false) String processDefinitionKey,
-            @ToolParam(description = "Process instance ID to filter by", required = false) String processInstanceId,
-            @ToolParam(description = "Incident type: failedJob, failedExternalTask", required = false) String incidentType) {
+            @McpToolParam(description = "Process definition key to filter by", required = false) String processDefinitionKey,
+            @McpToolParam(description = "Process instance ID to filter by", required = false) String processInstanceId,
+            @McpToolParam(description = "Incident type: failedJob, failedExternalTask", required = false) String incidentType) {
         try {
             List<IncidentInfo> incidents = incidentService.listIncidents(
                     processDefinitionKey, processInstanceId, incidentType,

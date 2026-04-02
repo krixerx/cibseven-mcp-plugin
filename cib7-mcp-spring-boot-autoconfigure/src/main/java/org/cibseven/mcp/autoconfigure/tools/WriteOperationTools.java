@@ -1,8 +1,8 @@
 package org.cibseven.mcp.autoconfigure.tools;
 
 import org.cibseven.mcp.core.tools.WriteOperationService;
-import org.springframework.ai.tool.annotation.Tool;
-import org.springframework.ai.tool.annotation.ToolParam;
+import org.springaicommunity.mcp.annotation.McpTool;
+import org.springaicommunity.mcp.annotation.McpToolParam;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
@@ -21,13 +21,13 @@ public class WriteOperationTools {
         this.writeOperationService = writeOperationService;
     }
 
-    @Tool(name = "retry_failed_job",
+    @McpTool(name = "retry_failed_job",
             description = "Retries a failed job by resetting its retry count to 1. " +
                     "Call with confirmed=false first to see what will be affected, then confirmed=true to execute. " +
                     "Requires write operations to be enabled.")
     public String retryFailedJob(
-            @ToolParam(description = "The ID of the failed job to retry") String jobId,
-            @ToolParam(description = "Set to false to preview, true to execute the retry") boolean confirmed) {
+            @McpToolParam(description = "The ID of the failed job to retry") String jobId,
+            @McpToolParam(description = "Set to false to preview, true to execute the retry") boolean confirmed) {
         try {
             return writeOperationService.retryFailedJob(jobId, confirmed);
         } catch (Exception e) {
@@ -35,13 +35,13 @@ public class WriteOperationTools {
         }
     }
 
-    @Tool(name = "restart_process_instance",
+    @McpTool(name = "restart_process_instance",
             description = "Restarts a completed or terminated process instance. " +
                     "Call with confirmed=false to preview, confirmed=true to execute.")
     public String restartProcessInstance(
-            @ToolParam(description = "The ID of the completed/terminated process instance") String processInstanceId,
-            @ToolParam(description = "Activity ID to restart from (omit to start from the beginning)", required = false) String fromActivityId,
-            @ToolParam(description = "Set to false to preview, true to execute the restart") boolean confirmed) {
+            @McpToolParam(description = "The ID of the completed/terminated process instance") String processInstanceId,
+            @McpToolParam(description = "Activity ID to restart from (omit to start from the beginning)", required = false) String fromActivityId,
+            @McpToolParam(description = "Set to false to preview, true to execute the restart") boolean confirmed) {
         try {
             return writeOperationService.restartProcessInstance(processInstanceId, fromActivityId, confirmed);
         } catch (Exception e) {
