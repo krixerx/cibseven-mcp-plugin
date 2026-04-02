@@ -3,6 +3,7 @@ package org.cibseven.mcp.autoconfigure;
 import ch.qos.logback.classic.Logger;
 import ch.qos.logback.classic.LoggerContext;
 import org.cibseven.mcp.autoconfigure.log.Cib7McpLogAppender;
+import org.cibseven.mcp.autoconfigure.tools.LogQueryTools;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
@@ -33,5 +34,11 @@ public class Cib7McpLogbackConfiguration {
         rootLogger.addAppender(appender);
 
         return appender;
+    }
+
+    @Bean
+    @ConditionalOnMissingBean
+    public LogQueryTools logQueryTools(Cib7McpLogAppender logAppender, Cib7McpProperties properties) {
+        return new LogQueryTools(logAppender, properties);
     }
 }

@@ -43,8 +43,8 @@ public class Cib7McpAutoConfiguration {
         return new ProcessQueryService(historyService, variableRedactionService);
     }
 
-    @Bean
-    @ConditionalOnMissingBean
+    @Bean("cib7McpIncidentService")
+    @ConditionalOnMissingBean(IncidentService.class)
     public IncidentService incidentService(RuntimeService runtimeService) {
         return new IncidentService(runtimeService);
     }

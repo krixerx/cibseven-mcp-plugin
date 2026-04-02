@@ -8,14 +8,15 @@ import org.cibseven.mcp.autoconfigure.log.Cib7McpLogAppender;
 import org.cibseven.mcp.core.model.LogEntry;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
-import org.springframework.stereotype.Component;
 
 import java.util.List;
 
 /**
  * MCP tool adapter for querying application logs from the in-memory ring buffer.
+ * Only active when Logback is on the classpath. Registered as a bean by
+ * {@link org.cibseven.mcp.autoconfigure.Cib7McpLogbackConfiguration} (not via component scan)
+ * to avoid classloading Logback types in Log4j2 environments.
  */
-@Component
 public class LogQueryTools {
 
     private final Cib7McpLogAppender logAppender;
